@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSC Biology 2nd Paper | Chapter 5 Quiz</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#172033;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;padding:18px}.wrap{max-width:760px;margin:24px auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 30px #18223a12}
+h1{font-size:clamp(22px,4vw,30px);margin:8px 0}.sub{color:#64748b}.pill{display:inline-block;background:#e8f5ee;color:#167344;padding:5px 10px;border-radius:99px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:#f1f5f9;padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:21px}
+button{border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:650;cursor:pointer;background:#1d4ed8;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e2e8f0;color:#172033}.full{width:100%}
+label.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #dbe2ea;padding:13px;border-radius:11px;margin:9px 0;cursor:pointer}label.opt:has(input:checked){border-color:#2563eb;background:#eff6ff}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:750;color:#b42318}
+.progress{height:7px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;background:#2563eb;width:0}
+.question{font-size:20px;font-weight:700;line-height:1.55;margin:18px 0}.muted{color:#64748b;font-size:13px}.hidden{display:none}
+.review{background:#f8fafc;padding:14px;border-radius:12px;margin:12px 0}.correct{color:#15803d}.wrong{color:#b91c1c}
+a{color:#1d4ed8}
+@media(max-width:520px){.wrap{padding:17px;margin:5px auto}.stats{grid-template-columns:1fr 1fr 1fr}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">HSC Biology 2nd Paper</span>
+  <h1>অধ্যায় ৫: মানব শারীরতত্ত্ব: শ্বসন ও শ্বাসক্রিয়া</h1>
+  <p class="sub">১৫টি বহুনির্বাচনি প্রশ্ন · সময় ১০ মিনিট · প্রতিটি প্রশ্নে একটি সঠিক উত্তর</p>
+  <section id="intro">
+    <div class="stats">
+      <div class="stat"><b>১৫</b><span class="muted">প্রশ্ন</span></div>
+      <div class="stat"><b>১০ মিনিট</b><span class="muted">সময়</span></div>
+      <div class="stat"><b>১৫</b><span class="muted">পূর্ণমান</span></div>
+    </div>
+    <p><label><input type="checkbox" id="negative"> নেগেটিভ মার্কিং চালু করো (প্রতি ভুল উত্তরে −০.২৫)</label></p>
+    <p class="muted">সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হবে। উত্তর না দিলে কোনো নম্বর কাটা হবে না।</p>
+    <button class="full" id="start">পরীক্ষা শুরু করো</button>
+  </section>
+  <section id="quiz" class="hidden">
+    <div class="top"><b id="counter">প্রশ্ন ১ / ১৫</b><span class="timer" id="timer">10:00</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div class="top" style="margin-top:20px">
+      <button class="secondary" id="skip">এড়িয়ে যাও</button>
+      <button id="next">উত্তর জমা দাও</button>
+    </div>
+    <p class="muted">উত্তর জমা দেওয়ার পর আগের প্রশ্নে ফিরে যাওয়া যাবে না।</p>
+  </section>
+  <section id="result" class="hidden">
+    <h2>পরীক্ষার ফলাফল</h2>
+    <div class="stats">
+      <div class="stat"><b id="score">0</b><span class="muted">প্রাপ্ত নম্বর</span></div>
+      <div class="stat"><b id="right">0</b><span class="muted">সঠিক</span></div>
+      <div class="stat"><b id="wrong">0</b><span class="muted">ভুল</span></div>
+    </div>
+    <p id="summary"></p>
+    <h3>উত্তর ও ব্যাখ্যা</h3>
+    <div id="review"></div>
+    <button class="full" onclick="location.reload()">আবার পরীক্ষা দাও</button>
+  </section>
+</main>
+<script>
+const questions = [
+{q:"মানুষের শ্বসনতন্ত্রের কোন অংশে প্রকৃত গ্যাসীয় বিনিময় ঘটে?",o:["ট্রাকিয়া","ব্রঙ্কাস","অ্যালভিওলাই","ল্যারিংক্স"],a:2,e:"অ্যালভিওলাইয়ের পাতলা প্রাচীর ও রক্তকৈশিকের মাধ্যমে O₂ ও CO₂ বিনিময় ঘটে।"},
+{q:"গলাধঃকরণের সময় খাদ্যকে শ্বাসনালিতে প্রবেশ করতে বাধা দেয় কোনটি?",o:["প্লুরা","এপিগ্লটিস","ডায়াফ্রাম","সারফ্যাকট্যান্ট"],a:1,e:"এপিগ্লটিস গলাধঃকরণের সময় স্বরযন্ত্রের মুখ ঢেকে দেয়।"},
+{q:"প্রশ্বাস গ্রহণের সময় ডায়াফ্রামের কী পরিবর্তন ঘটে?",o:["শিথিল হয়ে গম্বুজাকৃতি হয়","সংকুচিত হয়ে সমতল হয়","কোনো পরিবর্তন হয় না","উপরের দিকে উঠে যায়"],a:1,e:"ডায়াফ্রাম সংকুচিত হয়ে নিচের দিকে নামে এবং বক্ষগহ্বরের আয়তন বাড়ায়।"},
+{q:"ফুসফুসকে আবৃত করে রাখে কোন পর্দা?",o:["পেরিকার্ডিয়াম","পেরিটোনিয়াম","প্লুরা","মেনিনজেস"],a:2,e:"ফুসফুস প্লুরা নামক দ্বিস্তরী আবরণে আবৃত থাকে।"},
+{q:"অ্যালভিওলাইয়ে অক্সিজেন রক্তে প্রবেশ করে কোন প্রক্রিয়ায়?",o:["অভিস্রবণ","সক্রিয় পরিবহন","ব্যাপন","পরিস্রাবণ"],a:2,e:"আংশিক চাপের পার্থক্যের কারণে অক্সিজেন ব্যাপন প্রক্রিয়ায় রক্তে প্রবেশ করে।"},
+{q:"রক্তে অক্সিজেনের অধিকাংশ কোন যৌগ হিসেবে পরিবাহিত হয়?",o:["কার্বামিনোহিমোগ্লোবিন","অক্সিহিমোগ্লোবিন","বাইকার্বনেট","কার্বনিক অ্যাসিড"],a:1,e:"অক্সিজেনের অধিকাংশ হিমোগ্লোবিনের সঙ্গে যুক্ত হয়ে অক্সিহিমোগ্লোবিন তৈরি করে।"},
+{q:"রক্তে CO₂-এর অধিকাংশ কোন রূপে পরিবাহিত হয়?",o:["দ্রবীভূত CO₂","কার্বামিনোহিমোগ্লোবিন","বাইকার্বনেট আয়ন","কার্বনিক অ্যাসিড"],a:2,e:"CO₂-এর অধিকাংশ বাইকার্বনেট আয়ন (HCO₃⁻) হিসেবে পরিবাহিত হয়।"},
+{q:"ক্লোরাইড শিফটের অপর নাম কী?",o:["বোর প্রভাব","হ্যামবার্গার ফেনোমেনন","হ্যালডেন প্রভাব","পাস্তুর প্রভাব"],a:1,e:"লোহিত রক্তকণিকায় বাইকার্বনেট ও ক্লোরাইড আয়নের বিনিময়কে ক্লোরাইড শিফট বা হ্যামবার্গার ফেনোমেনন বলে।"},
+{q:"অ্যালভিওলাইয়ের সারফ্যাকট্যান্টের প্রধান কাজ কী?",o:["অক্সিজেন তৈরি করা","পৃষ্ঠটান কমানো","CO₂ উৎপাদন করা","রক্তচাপ নিয়ন্ত্রণ করা"],a:1,e:"সারফ্যাকট্যান্ট অ্যালভিওলাইয়ের পৃষ্ঠটান কমিয়ে ধসে পড়া প্রতিরোধ করে।"},
+{q:"শ্বাসক্রিয়া নিয়ন্ত্রণে রক্তে কোন গ্যাসের পরিবর্তন বিশেষ গুরুত্বপূর্ণ?",o:["নাইট্রোজেন","হাইড্রোজেন","কার্বন ডাই-অক্সাইড","হিলিয়াম"],a:2,e:"রক্তে CO₂ বৃদ্ধির ফলে শ্বাসকেন্দ্র উদ্দীপ্ত হয়।"},
+{q:"সাইনুসাইটিস বলতে কী বোঝায়?",o:["ফুসফুসের প্রদাহ","সাইনাসের প্রদাহ","মধ্যকর্ণের প্রদাহ","ব্রঙ্কিওলের সংকোচন"],a:1,e:"সাইনাসের আবরণী ঝিল্লিতে প্রদাহ হলে তাকে সাইনুসাইটিস বলে।"},
+{q:"ওটিটিস মিডিয়া কোন অঙ্গের সমস্যাজনিত রোগ?",o:["মধ্যকর্ণ","নাসাগহ্বর","ফুসফুস","স্বরযন্ত্র"],a:0,e:"ওটিটিস মিডিয়া হলো মধ্যকর্ণের প্রদাহ।"},
+{q:"শ্বাসগ্রহণের সময় বক্ষগহ্বরের আয়তন বৃদ্ধি পেলে ফুসফুসে বায়ুচাপের কী হয়?",o:["বৃদ্ধি পায়","কমে যায়","অপরিবর্তিত থাকে","শূন্য হয়"],a:1,e:"বক্ষগহ্বরের আয়তন বাড়লে ফুসফুসের অভ্যন্তরীণ চাপ কমে যায় এবং বায়ু প্রবেশ করে।"},
+{q:"মানুষের শ্বসন নিয়ন্ত্রণে প্রধান শ্বাসকেন্দ্র কোথায় অবস্থিত?",o:["সেরিব্রাম","সেরিবেলাম","মেডুলা অবলংগাটা","হাইপোথ্যালামাস"],a:2,e:"মেডুলা অবলংগাটায় শ্বাসক্রিয়া নিয়ন্ত্রণকারী গুরুত্বপূর্ণ কেন্দ্র রয়েছে।"},
+{q:"কৃত্রিম শ্বাসপ্রশ্বাস প্রদানের মূল উদ্দেশ্য কী?",o:["হৃদপিণ্ডের আকার বৃদ্ধি","ফুসফুসে বায়ু প্রবেশ করিয়ে গ্যাস বিনিময়ে সহায়তা","রক্তে গ্লুকোজ বৃদ্ধি","শরীরের তাপমাত্রা বৃদ্ধি"],a:1,e:"কৃত্রিম শ্বাসপ্রশ্বাসের মাধ্যমে রোগীর ফুসফুসে বায়ু প্রবেশ করিয়ে অক্সিজেন সরবরাহে সহায়তা করা হয়।"}
+];
+let index=0, answers=[], remaining=600, interval=null, submitted=false;
+const $=id=>document.getElementById(id);
+function render(){
+  $("counter").textContent=`প্রশ্ন ${index+1} / ${questions.length}`;
+  $("bar").style.width=`${(index+1)/questions.length*100}%`;
+  $("question").textContent=questions[index].q;
+  $("options").innerHTML=questions[index].o.map((v,i)=>`<label class="opt"><input type="radio" name="answer" value="${i}"><span>${["ক","খ","গ","ঘ"][i]}. ${v}</span></label>`).join("");
+  $("next").textContent=index===questions.length-1?"পরীক্ষা জমা দাও":"উত্তর জমা দিয়ে পরের প্রশ্নে যাও";
+}
+function tick(){
+ remaining--; const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");
+ $("timer").textContent=`${m}:${s}`;
+ if(remaining<=0) finish();
+}
+function record(){
+ const chosen=document.querySelector('input[name="answer"]:checked');
+ answers[index]=chosen?Number(chosen.value):null;
+}
+function advance(){
+ record();
+ if(index===questions.length-1){finish();return}
+ index++;render();
+}
+function finish(){
+ if(submitted)return; submitted=true; clearInterval(interval);
+ const neg=$("negative").checked;
+ let right=0,wrong=0,blank=0,score=0;
+ questions.forEach((q,i)=>{if(answers[i]===null||answers[i]===undefined)blank++;else if(answers[i]===q.a){right++;score++;}else{wrong++;if(neg)score-=.25;}});
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("score").textContent=score.toFixed(2)+" / 15";$("right").textContent=right;$("wrong").textContent=wrong;
+ $("summary").textContent=`উত্তর দেওয়া হয়নি: ${blank}টি। ${neg?"নেগেটিভ মার্কিং প্রয়োগ করা হয়েছে।":"নেগেটিভ মার্কিং বন্ধ ছিল।"} সময় ${remaining<=0?"শেষ হয়েছে।":"বাকি ছিল।"}`;
+ $("review").innerHTML=questions.map((q,i)=>{
+ const a=answers[i],ok=a===q.a;
+ return `<div class="review"><b>${i+1}. ${q.q}</b><p class="${ok?"correct":"wrong"}">তোমার উত্তর: ${a===null||a===undefined?"উত্তর দাওনি":q.o[a]}</p><p class="correct">সঠিক উত্তর: ${q.o[q.a]}</p><p>${q.e}</p></div>`;
+ }).join("");
+}
+$("start").addEventListener("click",()=>{$("intro").classList.add("hidden");$("quiz").classList.remove("hidden");render();tick();interval=setInterval(tick,1000);});
+$("next").addEventListener("click",advance);
+$("skip").addEventListener("click",()=>{answers[index]=null;if(index===questions.length-1)finish();else{index++;render();}});
+</script>
+</body>
+</html>
